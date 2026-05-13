@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ሁላ ወረዳ አስተዳደር | ኦፊሴላዊ ድህረ-ገጽ</title>
+    <marquee style="color:orange;font-size:80px;font-weight:bold;">Welcome to Hula Woreda Administartion</marquee>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CSS ክፍል - ዲዛይን */
+        :root {
+            --primary-blue: #003366; /* የመንግስት ተቋም ቀለም */
+            --accent-green: #28a745;
+            --light-gray: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--light-gray); }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-blue);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { color: var(--white); font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+        
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li a { color: var(--white); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links li a:hover { color: #ffcc00; }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; animation: fadeInDown 1s; }
+        .search-container { margin-top: 20px; width: 100%; max-width: 600px; display: flex; }
+        .search-container input { flex: 1; padding: 12px; border: none; border-radius: 5px 0 0 5px; outline: none; }
+        .search-container button { padding: 12px 25px; background: var(--accent-green); border: none; color: white; border-radius: 0 5px 5px 0; cursor: pointer; }
+
+        /* Sections */
+        section { padding: 60px 10%; }
+        .section-title { text-align: center; margin-bottom: 40px; position: relative; padding-bottom: 10px; }
+        .section-title::after { content: ''; width: 60px; height: 3px; background: var(--accent-green); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        /* Services Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card i { font-size: 3rem; color: var(--primary-blue); margin-bottom: 15px; }
+
+        /* Leadership Section */
+        .leadership-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .leader-card { width: 200px; text-align: center; }
+        .leader-img { width: 150px; height: 150px; border-radius: 50%; background: #ddd; margin: 0 auto 15px; overflow: hidden; border: 4px solid var(--primary-blue); }
+        .leader-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Form Section */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        form input, form textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; }
+        form button { background: var(--primary-blue); color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; } /* Footer */
+        footer { background: var(--primary-blue); color: white; padding: 40px 10% 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.8rem; }
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            .nav-links { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li { margin-bottom: 10px; }
+            .contact-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo"><i class="fas fa-landmark"></i> ሁላ ወረዳ</a>
+        <ul class="nav-links">
+            <li><a href="#about">ስለ ወረዳው</a></li>
+            <li><a href="#services">አገልግሎቶች</a></li>
+            <li><a href="#news">ዜና</a></li>
+            <li><a href="#invest">ኢንቨስትመንት</a></li>
+            <li><a href="#contact">እውቂያ</a></li>
+            <li><a href="#"><i class="fas fa-globe"></i> EN/አማ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <marquee style="color:rgb(200, 255, 0);font-size:80px;font-weight:bold;">እንኳን ወደ ሁላ ወረዳ አስተዳደር በሰላም መጣችሁ!</marquee>
+        <h2> ይህ የሁላ ወረዳ ድህረ-ገፅ ነው፡፡!</h2>
+        <p>ግልጽነት፣ ቅልጥፍና እና ዲጂታል አገልግሎት ለዜጎቻችን</p>
+        <div class="search-container">
+            <input type="text" placeholder="ምን መፈለግ ፈልገዋል? (ለምሳሌ፡ የንግድ ፈቃድ)">
+            <button>ፈልግ</button>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">ስለ ወረዳው መረጃ</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-history"></i>
+                <h3>ታሪክና ጂኦግራፊ</h3>
+                <p>ሁላ ወረዳ በሲዳማ ክልል የሚገኝ ታሪካዊና ለም ወረዳ ነው። ለኢንቨስትመንት ተስማሚ የአየር ንብረት አለው።</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bullseye"></i>
+                <h3>ራዕይና ተልዕኮ</h3>
+                <p>በ2030 የወረዳውን ማህበረሰብ ተጠቃሚ ያደረገ ዘመናዊና የበለጸገ ወረዳ ሆኖ ማየት።</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hospital-user"></i>
+                <h3>የአገልግሎት ማዕከላት</h3>
+                <p>1 ዋና ሆስፒታል፣ 5 ጤና ጣቢያዎች እና 12 ትምህርት ቤቶች አድራሻ።</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #fff;">
+        <h2 class="section-title">የወረዳው አመራር አካላት</h2>
+        <div class="leadership-grid">
+            <div class="leader-card">
+                <div class="leader-img"><img src="menge.jpg" alt="አመራር"></div>
+                <h4>አቶ መንግስቱ ኩሞ</h4>
+                <p>ዋና አስተዳዳሪ</p>
+            </div>
+            <div class="leader-card">
+                <div class="leader-img"><img src="https://via.placeholder.com/150" alt="አመራር"></div>
+                <h4>- - - </h4>
+                <p>ምክትል አስተዳዳሪ</p>
+            </div>
+            <div class="leader-card">
+                <div class="leader-img"><img src="https://via.placeholder.com/150" alt="አመራር"></div>
+                <h4>- - - </h4>
+                <p>የግብርና ኃላፊ</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">ዲጂታል አገልግሎቶች (E-Services)</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-id-card"></i>
+                <h3>የልደት ምስክር ወረቀት</h3>
+                <p>በመስመር ላይ ያመልክቱና በ3 ቀናት ውስጥ ይረከቡ።</p>
+                <button style="margin-top:10px; padding:5px 15px; cursor:pointer;">ማመልከቻ</button>
+            </div>
+            <div class="card">
+                <i class="fas fa-briefcase"></i>
+                <h3>የንግድ ፈቃድ</h3>
+                <p>አዲስ የንግድ ፈቃድ ለማውጣትና ለማደስ አስፈላጊ መረጃዎች።</p>
+                <button style="margin-top:10px; padding:5px 15px; cursor:pointer;">መረጃ</button>
+            </div>
+            <div class="card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>የግብር አከፋፈል</h3>
+                <p>ዓመታዊ ግብርዎን በኢ-ቢር ወይም በባንክ ይክፈሉ።</p>
+                <button style="margin-top:10px; padding:5px 15px; cursor:pointer;">ክፍያ</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">አስተያየትና እውቂያ</h2>
+        <div class="contact-container">
+            <div>
+                <h3>የእውቂያ ማዕከል</h3>
+                <p><i class="fas fa-phone"></i> +251 46 XXX XXXX</p>
+                <p><i class="fas fa-envelope"></i> info@hulawereda.gov.et</p>
+                <p><i class="fas fa-clock"></i> ከሰኞ - አርብ (2:30 - 11:30)</p>
+                <div style="margin-top: 20px;">
+                    <h3>ይከተሉን</h3>
+                    <div style="display:flex; gap:15px; font-size:1.5rem; margin-top:10px;">
+                        <a href="#"><i class="fab fa-facebook" style="color:#1877F2"></i></a>
+                        <a href="#"><i class="fab fa-telegram" style="color:#0088cc"></i></a>
+                        <a href="#"><i class="fab fa-twitter" style="color:#1DA1F2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <form id="contactForm">
+                <input type="text" placeholder="ሙሉ ስም" required>
+                <input type="email" placeholder="ኢሜይል">
+                <textarea rows="5" placeholder="አስተያየትዎን ወይም ቅሬታዎን እዚህ ይጻፉ..." required></textarea>
+                <button type="submit">መልዕክት ላክ</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>ስለ ሁላ ወረዳ</h4>
+                <p style="font-size: 0.8rem; opacity: 0.8;">የሁላ ወረዳ አስተዳደር ለዜጎቹ ግልጽና ተጠያቂነት ያለው አገልግሎት ለመስጠት ቁርጠኛ ነው።</p>
+            </div>
+            <div>
+                <h4>ፈጣን ሊንኮች</h4>
+                <ul style="list-style:none; font-size: 0.8rem; opacity: 0.8;">
+                    <li><a href="#" style="color:white;">የልማት ዕቅዶች</a></li>
+                    <li><a href="#" style="color:white;">የኢንቨስትመንት ዕድሎች</a></li>
+                    <li><a href="#" style="color:white;">ተደጋግመው የሚጠየቁ ጥያቄዎች (FAQ)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>ደህንነት</h4>
+                <p style="font-size: 0.8rem; opacity: 0.8;">የመረጃ ደህንነትዎ የተጠበቀ ነው። ሁሉም መረጃዎች በምስጢር ይያዛሉ።</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ሁላ ወረዳ አስተዳደር። መብቱ በህግ የተጠበቀ ነው። <br> ድህረ-ገጹን ያበለጸገው፡ <strong>እዮብ the ቦረና</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        // ፎርም ሲላክ የሚመጣ መልዕክት
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('መልዕክትዎ በተሳካ ሁኔታ ተልኳል! እናመሰግናለን።');
+            this.reset();
+        });
+
+        // ስክሮል ሲደረግ ናቪጌሽን ባሩ እንዲቀየር (አማራጭ)
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '0.5rem 5%';
+            } else {
+                nav.style.padding = '1rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
